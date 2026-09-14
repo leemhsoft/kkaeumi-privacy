@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>깨우미 개인정보처리방침</title>
+<style>
+  :root { color-scheme: light; }
+  body {
+    margin: 0; background: #FAF9F5; color: #1F1E1D;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    line-height: 1.7; word-break: keep-all;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; border-bottom: 1px solid #E3E1D9; padding-bottom: 6px; }
+  .meta { color: #6B6862; font-size: 0.9rem; margin-bottom: 24px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  code { background: #F5F2EB; padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+  .highlight { background: #F4E5DD; border-left: 3px solid #CC785C; padding: 12px 16px; border-radius: 6px; margin: 16px 0; }
+  a { color: #CC785C; }
+  footer { margin-top: 40px; color: #6B6862; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>깨우미(Kkaeumi) 개인정보처리방침</h1>
+  <p class="meta">시행일: 2026년 9월 14일</p>
+
+  <p>깨우미(이하 "앱")는 목적지에 가까워지면 알람으로 깨워주는 위치 기반 알람 애플리케이션입니다.
+  본 방침은 앱이 어떤 정보를 어떻게 다루는지 설명합니다.</p>
+
+  <div class="highlight">
+    <strong>핵심 요약:</strong> 앱은 별도의 서버를 운영하지 않습니다. 개발자는 사용자의
+    위치나 목적지 정보를 수집·전송·저장하지 않으며, 모든 데이터는 사용자의 기기 안에만
+    보관됩니다.
+  </div>
+
+  <h2>1. 수집·이용하는 정보</h2>
+  <ul>
+    <li><strong>위치 정보(GPS)</strong>: 목적지까지 남은 거리를 계산해 알람을 울리기 위해
+      사용합니다. 화면이 꺼져 있거나 앱이 백그라운드에 있을 때도 이 기능을 위해 위치를
+      확인합니다. 위치 정보는 <strong>기기 밖으로 전송되지 않으며</strong> 거리 계산 직후 사용되고
+      별도로 저장되지 않습니다.</li>
+    <li><strong>사용자가 저장한 목적지</strong>: 이름·주소·좌표와 알림 거리·볼륨 설정. 사용자가
+      직접 입력하며, 기기 내부 저장소(<code>SharedPreferences</code>)에만 보관됩니다.</li>
+  </ul>
+
+  <h2>2. 저장 위치와 보관</h2>
+  <p>위 정보는 <strong>오직 사용자 기기 내부에만</strong> 저장됩니다. 클라우드 백업으로도
+  내보내지 않습니다(<code>allowBackup=false</code>). 앱을 삭제하면 저장된 모든 정보가 함께
+  삭제됩니다. 개발자는 이 데이터에 접근할 수 없습니다.</p>
+
+  <h2>3. 제3자 제공 및 공유</h2>
+  <p>개발자는 어떤 정보도 제3자에게 판매·공유·제공하지 않습니다. 앱에는 광고, 분석 도구
+  (애널리틱스), 추적 SDK가 포함되어 있지 않습니다.</p>
+
+  <h2>4. 외부 서비스와의 통신</h2>
+  <p>앱의 다음 기능은 편의를 위해 안드로이드 운영체제 및 구글 지도 서비스와 통신합니다.
+  이 과정에서 개발자에게 전달되는 정보는 없습니다.</p>
+  <ul>
+    <li><strong>장소 검색</strong>: 사용자가 입력한 검색어를 안드로이드 기본 지오코더(Geocoder,
+      구글 제공)에 보내 좌표를 찾습니다.</li>
+    <li><strong>구글 지도 링크 인식</strong>: 사용자가 구글 지도에서 '공유'로 보낸 링크의
+      좌표를 추출하기 위해 해당 링크(구글 도메인)를 따라갑니다.</li>
+  </ul>
+  <p>이들 통신은 구글의 개인정보처리방침(<a href="https://policies.google.com/privacy">policies.google.com/privacy</a>)을
+  따릅니다.</p>
+
+  <h2>5. 앱이 요청하는 권한</h2>
+  <ul>
+    <li><strong>위치(정밀·대략·백그라운드)</strong>: 목적지까지의 거리 추적</li>
+    <li><strong>알림 표시</strong>: 추적 상태 및 도착 알람 표시</li>
+    <li><strong>포그라운드 서비스</strong>: 백그라운드에서 위치 추적 유지</li>
+    <li><strong>전체 화면 알림</strong>: 잠금화면 위에 도착 알람 화면 표시</li>
+    <li><strong>절전 잠금 해제(WAKE_LOCK)·배터리 최적화 제외</strong>: 대기 중 알람이 꺼지지 않도록 유지</li>
+    <li><strong>진동</strong>: 도착 알람 진동</li>
+    <li><strong>인터넷</strong>: 위 4항의 장소 검색·링크 인식</li>
+  </ul>
+
+  <h2>6. 아동의 개인정보</h2>
+  <p>앱은 아동을 대상으로 하지 않으며, 아동으로부터 고의로 정보를 수집하지 않습니다.</p>
+
+  <h2>7. 방침 변경</h2>
+  <p>본 방침이 변경되면 이 페이지에 갱신된 내용과 시행일을 게시합니다.</p>
+
+  <h2>8. 문의</h2>
+  <p>개인정보 처리에 관한 문의는 아래로 연락해 주세요.</p>
+  <p>이메일: <strong>[leemhsoft@gmail.com]</strong></p>
+
+  <footer>
+    깨우미(Kkaeumi) · 본 문서는 구글 플레이스토어 등록을 위한 개인정보처리방침입니다.
+  </footer>
+</main>
+</body>
+</html>
