@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>깨우미 사용 설명서 · 목적지 알람 따라 하기</title>
+<style>
+:root { --ink:#262a27; --sub:#615e57; --paper:#faf9f5; --line:#dfdcd2; --rust:#ae4e32; --peach:#f8e5db; --teal:#26675e; }
+* { box-sizing:border-box }
+html { scroll-padding-top:24px }
+body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.7 "Apple SD Gothic Neo","Malgun Gothic",sans-serif; letter-spacing:-.035em; word-break:keep-all; overflow-wrap:anywhere }
+a { color:inherit; text-underline-offset:4px }
+button, input { font:inherit; letter-spacing:inherit; color:inherit }
+button, .action { cursor:pointer; border:0; background:transparent; padding:0; min-height:44px }
+:focus-visible { outline:3px solid var(--teal); outline-offset:4px }
+button:hover, a:hover { color:var(--rust) }
+h1,h2,h3,p,ol,ul { margin:0 }
+h1,h2,h3 { line-height:1.3; letter-spacing:-.06em; text-wrap:balance }
+h1 { font-size:clamp(30px,3.8vw,47px) }
+h2 { font-size:30px }
+h3 { font-size:19px }
+.wrap { width:min(1056px,90%); margin:auto }
+header { border-bottom:1px solid var(--line) }
+.bar, nav, .brand, .action, .panel-head, .actions, footer { display:flex; align-items:center }
+.bar, .panel-head, footer { justify-content:space-between }
+.bar { min-height:82px; gap:20px }
+.brand, nav a, .action { text-decoration:none; font-weight:700 }
+.brand { gap:10px; font-size:22px }
+.brand small { font-size:14px; color:var(--sub); border-left:1px solid var(--line); padding-left:12px; margin-left:3px }
+nav { gap:28px; font-size:15px }
+.action { display:inline-flex; justify-content:center; gap:8px; padding:10px 20px; border-radius:12px; background:var(--rust); color:white; font-size:15px }
+.action:hover { color:white; background:#8e3d27 }
+.download { background:var(--ink); font-size:14px; padding:9px 16px }
+.hero { display:grid; grid-template-columns:1fr 1.15fr; gap:6%; align-items:center; padding:64px 0 }
+h1 span { color:var(--rust) }
+.intro { margin:18px 0 26px; color:var(--sub); max-width:390px }
+.steps { list-style:none; padding:0; display:grid; gap:16px }
+.steps li { display:grid; grid-template-columns:34px 1fr; gap:0 13px; position:relative }
+.steps li:not(:last-child)::after { content:""; position:absolute; left:16px; top:36px; height:calc(100% - 22px); border-left:1px dashed #c2b5a9 }
+.num { border-radius:50%; width:34px; height:34px; display:grid; place-items:center; background:#ece9e0; grid-row:span 2; font-weight:bold; font-size:15px }
+.current .num { background:var(--rust); color:white }
+.current strong { color:var(--rust) }
+.steps small, .note, footer { font-size:14px; color:var(--sub) }
+.panel { background:white; border:1px solid #e1dbd1; border-radius:26px; box-shadow:0 14px 34px #59412a0d; overflow:hidden; min-width:0 }
+.panel-head { min-height:58px; padding:6px 26px; background:#e3f0eb; color:#2b534e; font-size:14px }
+.panel-head button { font-size:14px }
+.scene { display:block; width:100%; height:auto; background:#e3f0eb }
+#train { transition:transform .85s ease-in-out }
+.panel-body { padding:22px 28px 25px; min-height:226px }
+.panel-body p { color:var(--sub); font-size:15px; margin:6px 0 16px }
+.station { text-align:left; display:flex; align-items:center; width:100%; border:1px solid var(--line); border-radius:14px; padding:12px 16px; font-weight:700; gap:10px; margin-top:10px }
+.station::after { content:"›"; margin-left:auto; font-size:22px; color:var(--rust) }
+.station:hover { background:var(--paper); border-color:var(--rust) }
+.station span { font-weight:400; font-size:14px; color:var(--sub) }
+.station i { width:10px; height:10px; border-radius:50%; background:var(--teal) }
+.station:last-child i { background:#b35f40 }
+.actions { gap:12px; flex-wrap:wrap; margin-top:18px }
+.actions button:not(.action), .link { text-decoration:underline; text-underline-offset:4px; font-size:14px }
+#status { font-size:24px }
+#message { min-height:48px }
+#demo-note { margin:14px auto 0; text-align:center }
+[hidden] { display:none !important }
+.chapter { display:grid; grid-template-columns:32% 1fr; gap:5%; border-top:1px solid var(--line); padding:50px 0 }
+.chapter h2 + p { margin-top:12px; color:var(--sub) }
+.chapter p + p, .chapter li + li { margin-top:12px }
+.chapter ol, .chapter ul { padding-left:1.4em }
+.chapter li::marker { color:var(--rust); font-weight:bold }
+.callout { border-left:3px solid #cc785c; padding:12px 18px; background:#f6eee7; border-radius:0 10px 10px 0; margin-top:20px }
+.methods { display:flex; padding:5px; background:#ebe9e0; border-radius:14px; gap:3px; margin-bottom:21px }
+.methods button { flex:1; font-size:15px; font-weight:bold; border-radius:10px }
+.methods [aria-pressed=true] { background:white; color:var(--rust); box-shadow:0 1px 4px #39372e15 }
+.method { min-height:96px }
+.method h3 { margin-bottom:9px }
+.fields { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px }
+label { font-size:14px; font-weight:bold; min-width:0 }
+input { display:block; width:100%; font-size:18px; font-weight:600; padding:10px 12px; margin-top:6px; border-radius:10px; border:1px solid #b8b3a8; background:white }
+#error { color:#a62e25; font-weight:bold; margin-top:12px }
+.explain { margin-top:22px }
+details { border-bottom:1px solid var(--line) }
+summary { list-style:none; cursor:pointer; padding:17px 34px 17px 0; position:relative; font-weight:bold }
+summary::-webkit-details-marker { display:none }
+summary::after { content:"+"; position:absolute; top:12px; right:6px; font-size:22px; color:var(--rust) }
+details[open] summary::after { content:"−" }
+details p { color:var(--sub); padding-bottom:18px }
+footer { padding:26px 0 40px; border-top:1px solid var(--line); gap:16px; flex-wrap:wrap }
+@media(max-width:900px) {
+  .bar { flex-wrap:wrap; gap:4px; padding-top:12px }
+  nav { order:3; width:100%; justify-content:space-between; gap:8px; padding:10px 0 15px }
+  .hero { grid-template-columns:1fr 1.1fr; gap:4% }
+  .panel-body { padding:20px }
+}
+@media(max-width:740px) {
+  .wrap { width:min(91%,540px) }
+  .hero,.chapter { display:block; padding:32px 0 }
+  h1 { font-size:clamp(29px,9vw,34px) }
+  h2 { font-size:25px }
+  .chapter > div + div { margin-top:18px }
+  .intro { margin:12px 0 18px }
+  .steps { display:flex; justify-content:space-between; gap:4px; margin-bottom:14px }
+  .steps li { display:flex; gap:5px; align-items:center; font-size:14px }
+  .num { width:24px; height:24px; font-size:12px }
+  .steps small,.steps li::after { display:none }
+  .panel { border-radius:20px }
+  .panel-head { padding:0 18px; min-height:44px }
+  .panel-body { min-height:200px; padding:16px 18px 20px }
+  .station { padding:9px 13px }
+  .fields { gap:8px }
+  input { padding:9px; font-size:16px }
+  .methods button, nav { font-size:14px }
+  .brand { font-size:19px; gap:7px }
+  .brand small { padding-left:8px; font-size:13px }
+  .download { padding:7px 12px; font-size:13px }
+}
+@media(max-width:370px) {
+  .brand small { display:none }
+  .fields { grid-template-columns:1fr }
+  .steps li, nav { font-size:12px }
+  .actions { gap:5px }
+}
+@media(prefers-reduced-motion:reduce) { #train { transition:none } }
+@media print {
+  header,button,.actions,.fields,.methods,footer,.panel { display:none }
+  .hero,.chapter { display:block; padding:16px 0 }
+  .method[hidden],details:not([open]) > p { display:block !important }
+  .chapter h2 { margin-bottom:12px }
+  .method,details { break-inside:avoid }
+}
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="brand">
+      <svg width="39" height="39" viewBox="0 0 108 108" aria-hidden="true">
+        <rect width="108" height="108" rx="29" fill="#cc785c"/>
+        <path d="M21 44H30V64 M32 44H41V64 M44 54a10 10 0 1 0 20 0a10 10 0 1 0-20 0 M67 44H87V64H67Z" stroke="#faf9f5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+      깨우미 <small>사용 설명서</small>
+    </a>
+    <nav aria-label="설명서 목차">
+      <a href="#install">설치와 권한</a><a href="#save">목적지 추가</a><a href="#settings">알림 설정</a><a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="action download" href="./깨우미-release.apk" download>
+      <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+      APK 다운로드
+    </a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" id="practice" aria-labelledby="intro-title">
+    <div>
+      <h1 id="intro-title">내릴 곳을 누르면<br><span>알람 대기가 시작돼요</span></h1>
+      <p class="intro">연습 화면에서 역을 하나 골라 보세요. 목적지에 가까워질 때 어떤 알림이 오는지 미리 볼 수 있어요.</p>
+      <ol class="steps">
+        <li class="current" aria-current="step"><span class="num">1</span><strong>목적지 선택</strong><small>저장한 목적지를 누르면 추적이 시작됩니다.</small></li>
+        <li><span class="num">2</span><strong>미리 알림</strong><small>남은 거리 <b id="pre-label">5km</b> 부근에서 한 번 알려 줍니다.</small></li>
+        <li><span class="num">3</span><strong>도착 알람</strong><small><b id="arrive-label">2km</b> 부근부터 반복됩니다. 알람 끄기를 누르세요.</small></li>
+      </ol>
+    </div>
+    <div>
+      <div class="panel" id="demo">
+        <div class="panel-head"><strong>알람 연습 화면</strong><button type="button" id="restart">↻ 처음부터</button></div>
+        <svg class="scene" viewBox="0 0 520 188" role="img" aria-label="선택한 역에 가까워지는 열차의 예시 그림">
+          <defs>
+            <pattern id="rail" width="33" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0H33V25" fill="none" stroke="#809a94" stroke-width="3"/></pattern>
+            <pattern id="windows" width="12" height="13" patternUnits="userSpaceOnUse"><path d="M3 3h5v6H3z" fill="#edf3eb"/></pattern>
+            <g id="car">
+              <rect width="76" height="32" y="1" rx="6" fill="#fdf9ed" stroke="#364e4a" stroke-width="2"/>
+              <path d="M1 25H75" stroke="#cc785c" stroke-width="6"/>
+              <rect x="7" y="7" width="15" height="12" rx="2" fill="#43645f"/><rect x="28" y="7" width="15" height="12" rx="2" fill="#43645f"/>
+              <path d="M52 32V7H68V32M60 7V32" fill="#e6ebe2" stroke="#49615c" stroke-width="1.6"/>
+              <circle cx="14" cy="34" r="4" fill="#354b46"/><circle cx="62" cy="34" r="4" fill="#354b46"/>
+            </g>
+          </defs>
+          <circle cx="333" cy="46" r="30" fill="#f7c890"/>
+          <path d="M0 86Q55 18 136 70T278 80Q347 30 420 67T520 49V150H0" fill="#c2dcd2"/>
+          <path d="M0 105Q90 45 191 91T367 94Q465 56 520 89V160H0" fill="#9cc5b6"/>
+          <path d="M40 100V65H72V100M122 125V79H157V125M370 129V86H398V128M480 120V64H512V120" fill="#8db2aa"/>
+          <path d="M40 100V65H72V100M122 125V79H157V125M370 129V86H398V128M480 120V64H512V120" fill="url(#windows)"/>
+          <path d="M230 110L235 48H241L247 110M238 46V15M232 29H244M228 47H248" fill="#fcf6e8" stroke="#718d85" stroke-width="2.5"/>
+          <rect x="228" y="39" width="20" height="9" rx="3" fill="#bd6949"/>
+          <path d="M0 111Q64 81 113 109T247 107Q301 76 383 107T520 97V143H0" fill="#6b9d8d"/>
+          <path d="M0 144H520V188H0Z" fill="#95c6c4"/>
+          <path d="M0 163H64M109 176H218M190 167H241M284 181H375M343 169H403M493 163H520" stroke="#daede2" stroke-width="3" stroke-linecap="round"/>
+          <path d="M90 144V183M262 144V178M443 144V183" stroke="#607d77" stroke-width="15"/>
+          <rect y="128" width="520" height="24" fill="url(#rail)"/>
+          <path d="M0 129H520M0 151H520" stroke="#374f4b" stroke-width="4"/>
+          <path d="M0 89H507" stroke="#577970" stroke-width="1.4"/>
+          <path d="M179 128V79H199M374 128V79H354" fill="none" stroke="#577970" stroke-width="3"/>
+          <g id="train">
+            <use href="#car" x="-42" y="89"/><use href="#car" x="37" y="89"/>
+            <path d="M111 90H126Q147 91 150 112Q152 122 142 122H111Z" fill="#fff9ed" stroke="#364e4a" stroke-width="2"/>
+            <path d="M129 95Q142 96 146 108H130Z" fill="#345650"/>
+            <path d="M110 114H149" stroke="#cc785c" stroke-width="6"/>
+            <circle cx="134" cy="123" r="4" fill="#354b46"/>
+          </g>
+          <path d="M447 71V127" stroke="#3a5e57" stroke-width="2" stroke-dasharray="4 4"/>
+          <path d="M447 78Q425 55 425 43A22 22 0 1 1 469 43Q469 55 447 78Z" fill="#b55237" stroke="#fffaf1" stroke-width="3"/>
+          <circle cx="447" cy="43" r="8" fill="#fffaf1"/>
+          <circle cx="447" cy="128" r="6" fill="#b55237" stroke="#fffaf1" stroke-width="3"/>
+        </svg>
+        <div class="panel-body">
+          <div id="choices">
+            <h3 id="pick-title" tabindex="-1">저장한 목적지</h3>
+            <button class="station" data-station="서울역"><i></i>서울역 <span>서울 중구</span></button>
+            <button class="station" data-station="강남역"><i></i>강남역 <span>서울 강남구</span></button>
+          </div>
+          <div id="trip" hidden>
+            <div aria-live="polite" aria-atomic="true"><h3 id="status"></h3><p id="message"></p></div>
+            <div class="actions"><button class="action" id="advance"></button><button id="stop">알람 대기 중지</button></div>
+          </div>
+        </div>
+      </div>
+      <p id="demo-note" class="note">연습은 위치 정보, 소리, 진동 없이 진행됩니다.</p>
+    </div>
+  </section>
+  <noscript><p>버튼 연습은 자바스크립트가 켜진 브라우저에서 이용할 수 있습니다. <a href="./사용설명서.md">전체 글로 읽기</a></p></noscript>
+  <section class="chapter" id="install">
+    <div><h2>설치와 권한</h2><p>Android 8.0 이상과 Google Play 서비스가 필요합니다.</p></div>
+    <div>
+      <ol>
+        <li><strong>깨우미-release.apk</strong>를 휴대전화에서 열어 <strong>설치</strong>를 누릅니다. 설치가 차단되면 화면 안내에 따라 파일을 연 앱의 설치 권한을 설정하세요.</li>
+        <li>깨우미를 열고 <strong>동의하고 권한 설정</strong>을 누릅니다. 정확한 위치와 알림을 허용하고 기기의 위치 서비스를 켭니다.</li>
+        <li>홈 화면에 안내가 남아 있다면 <strong>설정 열기</strong>를 누르세요. 위치 권한은 <strong>항상 허용</strong>으로 설정하고, 잠금 화면에서 알람을 보려면 <strong>전체 화면 알림</strong>을 허용합니다.</li>
+      </ol>
+      <p class="callout"><strong>GPS 준비 중</strong>이 표시되면 저장한 목적지를 누르세요. 상단에 목적지 이름과 남은 거리가 보이면 알람 대기 중입니다.</p>
+    </div>
+  </section>
+  <section class="chapter" id="save">
+    <div><h2>목적지 추가</h2><p>사용할 방법을 골라 보세요.</p></div>
+    <div>
+      <div class="methods" role="group" aria-label="목적지 추가 방법">
+        <button aria-pressed="true" aria-controls="search">이름 검색</button>
+        <button aria-pressed="false" aria-controls="maps">지도 공유</button>
+        <button aria-pressed="false" aria-controls="coords">좌표 입력</button>
+      </div>
+      <div aria-live="polite">
+        <div class="method" id="search"><h3>역 이름이나 주소로 검색하기</h3><p>홈 화면 아래의 <strong>목적지 추가</strong>를 누릅니다. 역 이름이나 주소를 입력하고 <strong>검색</strong>을 누른 뒤, 주소를 확인하고 목록에서 원하는 곳을 선택하세요.</p></div>
+        <div class="method" id="maps" hidden><h3>Google 지도에서 공유하기</h3><p>지도에서 장소를 선택하고 <strong>공유 → 깨우미</strong>를 누릅니다. 깨우미에 표시된 이름과 좌표를 확인한 뒤 <strong>추가</strong>를 누르세요.</p></div>
+        <div class="method" id="coords" hidden><h3>위도와 경도 붙여넣기</h3><p><strong>목적지 추가</strong>에서 <b>37.566500, 126.978000</b>처럼 위도와 경도를 쉼표로 구분해 붙여 넣습니다. 이름을 적고 <strong>이 좌표로 추가</strong>를 누르세요.</p></div>
+      </div>
+      <p class="callout">목적지 오른쪽 <b>⋮</b>에서 <strong>지도에서 보기</strong>로 위치를 확인하세요. <strong>즐겨찾기에 넣기</strong>를 누르면 홈의 <strong>자주 가는 곳</strong>에도 표시됩니다. 삭제하려면 알람 대기를 중지한 뒤 <strong>⋮ → 삭제</strong>를 누릅니다.</p>
+    </div>
+  </section>
+  <section class="chapter" id="settings">
+    <div><h2>알림 설정</h2><p>실제 앱에서는 홈 아래의 <strong>알림 설정</strong>을 누르고 숫자를 입력한 뒤 <strong>저장</strong>을 누르세요.</p></div>
+    <div>
+      <p>예를 들어 3km 전에 한 번 안내받고 1km 전에 깨고 싶다면 미리 알림에 <strong>3000</strong>, 도착 알림에 <strong>1000</strong>을 입력해 보세요.</p>
+      <form id="practice-form" novalidate>
+        <div class="fields">
+          <label>도착 알림 (m)<input id="arrive" inputmode="numeric" value="2000" required></label>
+          <label>미리 알림 (m)<input id="pre" inputmode="numeric" value="5000" required></label>
+          <label>볼륨 (%)<input id="volume" inputmode="numeric" value="50" required></label>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <div class="actions"><button class="action" type="submit">이 설정으로 연습하기</button><button type="reset">기본값 복원</button></div>
+        <p class="note">입력한 값은 이 설명서의 연습 화면에만 적용됩니다.</p>
+      </form>
+      <p class="explain">깨우미는 목적지까지의 <strong>직선거리</strong>와 위치 오차를 기준으로 알립니다. 실제 노선 거리와 차이가 날 수 있습니다. 이미 도착 범위 안이라면 곧바로 도착 알람이 울립니다.</p>
+      <p>볼륨은 도착 음성의 최소 미디어 볼륨입니다. 현재 볼륨이 더 높으면 그대로 재생하고, 앱이 올린 볼륨은 알람 종료 시 복원합니다. 알람 중 직접 조절한 값은 유지됩니다.</p>
+    </div>
+  </section>
+  <section class="chapter" id="faq">
+    <div><h2>자주 묻는 질문</h2></div>
+    <div>
+      <details><summary>알람을 어떻게 끄나요?</summary><p>홈 화면, 잠금 화면 또는 알림에서 <strong>알람 끄기</strong>를 누릅니다. 직접 끄지 않으면 약 5분 뒤 자동으로 종료됩니다. 다른 목적지로 바꾸려면 <strong>알람 대기 중지</strong>를 누르고 새 목적지를 선택하세요.</p></details>
+      <details><summary>최근 앱 목록에서 닫아도 계속 추적하나요?</summary><p>목적지를 선택해 알람 대기 중이면 추적이 계속됩니다. GPS 대기까지 끝내려면 먼저 알람을 끄거나 대기를 중지하고 최근 앱 목록에서 깨우미를 닫으세요.</p></details>
+      <details><summary>‘위치 확인 중…’이 오래 표시돼요.</summary><p>기기의 위치 서비스와 정확한 위치 권한을 확인하세요. 지하나 터널에서는 위치 갱신이 늦어질 수 있습니다. 화면을 끄면 추적이 멈추는 경우 배터리 최적화 설정에서 깨우미를 제외해 보세요.</p></details>
+      <details><summary>Google 지도 공유가 안 돼요.</summary><p>인터넷 연결을 확인하고 지도에서 특정 장소를 선택해 다시 공유하세요. 그래도 안 되면 지점을 길게 눌러 좌표를 복사한 뒤 <strong>목적지 추가</strong>에 붙여 넣으세요.</p></details>
+      <details><summary>진동만 울리거나 음성을 끄고 싶어요.</summary><p>음성 안내를 들으려면 이어폰 연결, 미디어 볼륨, 기기의 한국어 음성 변환 설정을 확인하세요. 앱의 볼륨 0%는 자동으로 볼륨을 올리지 않는 설정입니다. 진동만 원하면 휴대전화 미디어 볼륨을 0으로 맞추거나 이어폰을 분리하세요.</p></details>
+      <details><summary>잠금 화면에 알람이 보이지 않아요.</summary><p>깨우미의 알림 권한과 전체 화면 알림 설정을 확인하세요. 알림에서도 알람을 끌 수 있습니다.</p></details>
+      <details><summary>설정을 저장할 수 없어요.</summary><p>세 칸 모두 정수로 입력하세요. 도착 거리는 1m 이상, 미리 알림 거리는 도착 거리보다 커야 합니다. 볼륨은 0~100%입니다.</p></details>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>깨우미 1.0.1 · Android 사용 설명서</span><a href="#top">맨 위로 ↑</a></footer>
+<script>
+const byId = id => document.getElementById(id);
+const steps = document.querySelectorAll('.steps li');
+const fields = ['arrive', 'pre', 'volume'].map(byId);
+let settings = { arrive: 2000, pre: 5000, volume: 50 };
+let station = '';
+let phase = 0;
+
+function distance(meters) {
+  return meters < 1000 ? meters + 'm' : (meters / 1000).toLocaleString('ko-KR') + 'km';
+}
+
+function showStep(index) {
+  steps.forEach((step, i) => {
+    step.classList.toggle('current', i === index);
+    if (i === index) step.setAttribute('aria-current', 'step');
+    else step.removeAttribute('aria-current');
+  });
+}
+
+function resetTrip(focus = true) {
+  phase = 0;
+  byId('choices').hidden = false;
+  byId('trip').hidden = true;
+  byId('train').style.transform = 'translateX(0)';
+  byId('pre-label').textContent = distance(settings.pre);
+  byId('arrive-label').textContent = distance(settings.arrive);
+  showStep(0);
+  if (focus) byId('pick-title').focus({preventScroll:true});
+}
+
+function nextStage() {
+  phase++;
+  if (phase > 4) {
+    resetTrip();
+    return;
+  }
+  const pre = distance(settings.pre);
+  const arrive = distance(settings.arrive);
+  const stages = [
+    {title:station + ' 도착 알람 대기 중', message:'미리 알림은 ' + pre + ', 도착 알람은 ' + arrive + ' 부근에서 울려요.', action:pre + '까지 이동', x:40},
+    {title:'곧 ' + station + '입니다', message:'남은 거리 ' + pre + ' · 미리 알림이 한 번 울렸어요. 내릴 준비를 하세요.', action:arrive + '까지 이동', x:167},
+    {title:station + ' 도착 알람', message:'남은 거리 ' + arrive + ' · 진동이 반복돼요. ' + (settings.volume ? '이어폰의 최소 볼륨은 ' + settings.volume + '%예요.' : '미디어 볼륨을 자동으로 올리지 않아요.'), action:'알람 끄기', x:295},
+    {title:'알람을 껐어요', message:'목적지 추적과 진동이 끝났어요. 다른 역으로 다시 연습할 수 있어요.', action:'다른 목적지 선택', x:295}
+  ];
+  const stage = stages[phase - 1];
+  byId('choices').hidden = true;
+  byId('trip').hidden = false;
+  byId('train').style.transform = 'translateX(' + stage.x + 'px)';
+  byId('status').textContent = stage.title;
+  byId('message').textContent = stage.message;
+  byId('advance').textContent = stage.action;
+  byId('stop').hidden = phase >= 3;
+  showStep(Math.min(phase - 1, 2));
+  byId('advance').focus({preventScroll:true});
+}
+
+document.querySelectorAll('.station').forEach(button => {
+  button.onclick = () => {
+    station = button.dataset.station;
+    nextStage();
+  };
+});
+byId('advance').onclick = nextStage;
+byId('stop').onclick = () => resetTrip();
+byId('restart').onclick = () => resetTrip();
+const methods = document.querySelectorAll('.methods button');
+methods.forEach(button => {
+  button.onclick = () => {
+    methods.forEach(item => {
+      item.setAttribute('aria-pressed', item === button);
+      byId(item.getAttribute('aria-controls')).hidden = item !== button;
+    });
+  };
+});
+
+function clearError() {
+  byId('error').hidden = true;
+  fields.forEach(field => field.removeAttribute('aria-invalid'));
+}
+
+const form = byId('practice-form');
+form.oninput = clearError;
+form.onreset = () => {
+  clearError();
+  settings = {arrive:2000, pre:5000, volume:50};
+  resetTrip(false);
+};
+form.onsubmit = event => {
+  event.preventDefault();
+  clearError();
+  const values = fields.map(field => /^\d+$/.test(field.value) ? Number(field.value) : NaN);
+  const [arrive, pre, volume] = values;
+  const invalid = values.findIndex(value => !Number.isInteger(value) || value > 2147483647);
+  function warn(index, message) {
+    byId('error').textContent = message;
+    byId('error').hidden = false;
+    fields[index].setAttribute('aria-invalid','true');
+    fields[index].focus();
+  }
+  if (invalid !== -1) return warn(invalid, '빈칸 없이 2,147,483,647 이하의 정수를 입력하세요.');
+  if (arrive < 1) return warn(0, '도착 거리는 1m 이상으로 입력하세요.');
+  if (pre <= arrive) return warn(1, '미리 알림 거리를 도착 거리보다 크게 입력하세요.');
+  if (volume > 100) return warn(2, '볼륨은 0부터 100까지 입력하세요.');
+  settings = {arrive, pre, volume};
+  resetTrip();
+  byId('demo').scrollIntoView({block:'center'});
+};
+</script>
+</body>
+</html>

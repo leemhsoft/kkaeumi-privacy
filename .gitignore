@@ -1,0 +1,38 @@
+# Local configuration and signing material
+local.properties
+**/local.properties.*
+keystore.properties
+key.properties
+signing.properties
+secrets.properties
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.pk8
+*키스토어*
+*비밀번호*
+
+# Android Studio and Gradle
+.idea/
+*.iml
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.log
+*.hprof
+
+# Only the published APK belongs in version control.
+*.apk
+!/깨우미-release.apk
+*.aab
+*.idsig
+*.apks
+*.zip
